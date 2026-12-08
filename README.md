@@ -61,8 +61,8 @@ leaves about $18.68 of menu to play with. forty-one receipts agree.
 
 **the skill's, not up for discussion:** the ceiling is hard, a card is never entered, every open
 day gets claimed, one (1) real item per order (three $5 sides in a trenchcoat is not an entree),
-your reviews outrank the arithmetic, it never guesses your gender, and it never pushes to git on
-its own.
+your reviews outrank the arithmetic, it never guesses your gender, and it pushes to git only when
+your CLAUDE.md or you say so.
 
 **yours, and it just does what you said:**
 
