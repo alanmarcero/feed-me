@@ -137,12 +137,12 @@ Build the replacement before destroying the original. See **Editing a submitted 
 
 1. Read that day's menus and build a slate, exactly as an order run does. Exclude the cancelled build and anything that is obviously the same idea.
 2. Check rotation against the day before and the day after. A cancelled order holds no format slot.
-3. Build the replacement into the cart, then read the cart — and expect it to be wrong. The stipend is shared across every order on that day, so while the original is live the cart shows most of the subsidy already spent. Verified 2026-09-24: a $16.74 replacement read *Company subsidy -$1.52, Total $16.39*. That is an amount due. Do not continue to checkout.
+3. Build the replacement into the cart, then read the cart — and expect it to be wrong. The stipend is shared across every order on that day, so while the original is live the cart shows most of the subsidy already spent. Verified 2026-09-24: a \$16.74 replacement read *Company subsidy -\$1.52, Total \$16.39*. That is an amount due. Do not continue to checkout.
 4. Cancel the original while the replacement sits in the cart. On the original's detail page click **Cancel order**, then **Yes, cancel**. The draft cart survives the cancellation as its own order id, and the freed subsidy moves onto it. `/customer_orders/<id>/confirm_cancel` returns HTTP 406 if navigated to directly — it has to be clicked.
-5. **Open the draft's review page, `/orders/<draft id>/review`, and confirm Total $0.00** before placing it. The menu page's cart panel may not render after the cancellation even though the draft exists; the *Continue to checkout* link carries the draft id.
+5. **Open the draft's review page, `/orders/<draft id>/review`, and confirm Total \$0.00** before placing it. The menu page's cart panel may not render after the cancellation even though the draft exists; the *Continue to checkout* link carries the draft id.
 6. Confirm exactly one live order remains for that day on `/customer_orders`, and that the original is on the Canceled tab.
 
-Why not remove the old line first: a single-item order offers only **Edit Item** and **Cancel order** — there is no *Remove Item* to press. Removing a line only exists on multi-item orders, and even there it leaves the order sitting at a ~$1.00 subtotal that still has to be cancelled. The day is empty only for the seconds between step 4 and step 5, with the replacement already built, which keeps the spirit of building before destroying.
+Why not remove the old line first: a single-item order offers only **Edit Item** and **Cancel order** — there is no *Remove Item* to press. Removing a line only exists on multi-item orders, and even there it leaves the order sitting at a ~\$1.00 subtotal that still has to be cancelled. The day is empty only for the seconds between step 4 and step 5, with the replacement already built, which keeps the spirit of building before destroying.
 
 If no replacement clears the gates under the ceiling, stop and leave the original alone. Say which gate blocked it.
 
@@ -270,7 +270,7 @@ Mine the log first, then write the questions from what it found. Ask about ambig
 | A rule the log argues with | `carb-base` is 26 of 40 orders and carries 9 of the 16 fours, while the stated rule rations it to one in three. |
 | A contradiction between components and outcomes | They want tahini, hummus, feta, olives, and rate Mediterranean kitchens lowest. Components or kitchens? |
 | One data point carrying a whole rule | A single tofu bowl rated 1 is now a hard limit on tofu. |
-| A tight band that might be a constraint | Every subtotal lands in a $2 window. A floor they want, or just what lunch costs? |
+| A tight band that might be a constraint | Every subtotal lands in a \$2 window. A floor they want, or just what lunch costs? |
 | **An absence** | A format or cuisine never once ordered. |
 | A favourite that collides with a gate | Cheat day, or does the floor hold? See **Cheat day**. This one outranks most of the table. |
 
@@ -385,26 +385,26 @@ Deduplicate on meaning. When the two conflict in direction — a 4 against a com
 
 ## Never enter a credit card
 
-**Not once, not for a few cents, not to save an order you already built.** A card prompt is a **diagnostic**: the build went over the day's stipend, or the run is on the wrong page, flow or fee. **Stop, do not submit, and fix the build** until the cart reads Total $0.00. If no build on that day's menus can, place nothing for that day and say so.
+**Not once, not for a few cents, not to save an order you already built.** A card prompt is a **diagnostic**: the build went over the day's stipend, or the run is on the wrong page, flow or fee. **Stop, do not submit, and fix the build** until the cart reads Total \$0.00. If no build on that day's menus can, place nothing for that day and say so.
 
 ## Budget
 
-The number that matters is the total, tax included. Default stipend is **$20.00 per day**, and crossing it by one cent makes the checkout ask for a card.
+The number that matters is the total, tax included. Default stipend is **\$20.00 per day**, and crossing it by one cent makes the checkout ask for a card.
 
-**Spend between $18.00 and $20.00, tax included.** `stated` 2026-09-24: *"the spend floor is $18 and the ceiling is $20."* Both numbers are totals, not subtotals — $20.00 is the subsidy itself, and a $20.00 *subtotal* would gross to $21.40 and be impossible.
+**Spend between \$18.00 and \$20.00, tax included.** `stated` 2026-09-24: *"the spend floor is \$18 and the ceiling is \$20."* Both numbers are totals, not subtotals — \$20.00 is the subsidy itself, and a \$20.00 *subtotal* would gross to \$21.40 and be impossible.
 
-**An order under $18.00 all-in is an under-spent order and gets rebuilt.** The $0.00-out-of-pocket rule is absolute.
+**An order under \$18.00 all-in is an under-spent order and gets rebuilt.** The \$0.00-out-of-pocket rule is absolute.
 
 | | Total | Subtotal at 7% |
 |---|---|---|
-| **floor** | **$18.00** | **$16.83** |
-| **ceiling** | **$19.99** | **$18.68** |
+| **floor** | **\$18.00** | **\$16.83** |
+| **ceiling** | **\$19.99** | **\$18.68** |
 
 Aim inside that band and prefer the upper half of it, since the point of the floor is to stop leaving the stipend on the table.
 
-The floor is strict. `stated` 2026-11-09: *"add a strict floor -- no spending less than $18."* **No order goes out under $18.00 all in.** Reach the floor with *protein and real components* first, in the leftover-stipend order set in `dietary-preferences.md`. When no add-on gets there, pick a different build or a different restaurant that day that does; among the builds that reach it, the normal ladder picks. The floor outranks the macro gates and the calorie ceiling, and the writeup names which one it cost and by how much. **It never outranks a Hard limit in `dietary-preferences.md` or the $0.00-out-of-pocket rule.** If every build on that day's menus that reaches $18.00 breaks a hard limit, place the closest one under the floor and lead the writeup with that as a failure.
+The floor is strict. `stated` 2026-11-09: *"add a strict floor -- no spending less than \$18."* **No order goes out under \$18.00 all in.** Reach the floor with *protein and real components* first, in the leftover-stipend order set in `dietary-preferences.md`. When no add-on gets there, pick a different build or a different restaurant that day that does; among the builds that reach it, the normal ladder picks. The floor outranks the macro gates and the calorie ceiling, and the writeup names which one it cost and by how much. **It never outranks a Hard limit in `dietary-preferences.md` or the \$0.00-out-of-pocket rule.** If every build on that day's menus that reaches \$18.00 breaks a hard limit, place the closest one under the floor and lead the writeup with that as a failure.
 
-A calorie estimate cannot veto the add-on that reaches the floor, so show your working when the floor spends a ceiling. A log note such as *"the calorie ceiling blocked a $3.27 add-on"* on a $14.00 grain bowl is a silent veto from an estimate nobody could check, and it leaves $4 of stipend behind. A menu description does not carry calories, so an over-cautious guess reads exactly like a real gate.
+A calorie estimate cannot veto the add-on that reaches the floor, so show your working when the floor spends a ceiling. A log note such as *"the calorie ceiling blocked a \$3.27 add-on"* on a \$14.00 grain bowl is a silent veto from an estimate nobody could check, and it leaves \$4 of stipend behind. A menu description does not carry calories, so an over-cautious guess reads exactly like a real gate.
 
 When the floor spends a calorie ceiling, write the component table into the log, not just the conclusion. Then say in the writeup which ceiling it spent and by how much. An estimate that is visible can be corrected by the next rating; one that only ever appears as *"blocked"* cannot, and it will keep producing cheap orders.
 
@@ -419,20 +419,20 @@ total = subtotal x (1 + tax rate)
 max subtotal = subsidy / 1.07, rounded DOWN to the cent, then back off one more cent
 ```
 
-At $20.00 the division gives $18.6915, which rounds down to $18.69 and grosses to exactly $20.00 with no margin. **$18.68** is the number to shop against at the top, and **$16.83** at the bottom:
+At \$20.00 the division gives \$18.6915, which rounds down to \$18.69 and grosses to exactly \$20.00 with no margin. **\$18.68** is the number to shop against at the top, and **\$16.83** at the bottom:
 
 | Subtotal | x 1.07 | Total | Verdict |
 |---|---|---|---|
-| $14.00 | $14.98 | $14.98 | **under the floor** — a $14.00 bowl placed without an add-on |
-| $16.81 | $17.9867 | $17.99 | under the floor by a cent |
-| $16.82 | $17.9974 | **$18.00** | exactly on the floor |
-| $16.83 | $18.0081 | **$18.01** | first clean clearance — shop against this |
-| $17.74 | $18.9818 | $18.98 | the same bowl with a $3.74 protein add-on. In band |
-| $18.68 | $19.9876 | **$19.99** | $0.00 — the last safe subtotal |
-| $18.69 | $19.9983 | **$20.00** | $0.00, but zero margin. Do not use it. |
-| $18.88 | $20.2016 | $20.20 | $0.20 — the receipt that proved the wall |
+| \$14.00 | \$14.98 | \$14.98 | **under the floor** — a \$14.00 bowl placed without an add-on |
+| \$16.81 | \$17.9867 | \$17.99 | under the floor by a cent |
+| \$16.82 | \$17.9974 | **\$18.00** | exactly on the floor |
+| \$16.83 | \$18.0081 | **\$18.01** | first clean clearance — shop against this |
+| \$17.74 | \$18.9818 | \$18.98 | the same bowl with a \$3.74 protein add-on. In band |
+| \$18.68 | \$19.9876 | **\$19.99** | \$0.00 — the last safe subtotal |
+| \$18.69 | \$19.9983 | **\$20.00** | \$0.00, but zero margin. Do not use it. |
+| \$18.88 | \$20.2016 | \$20.20 | \$0.20 — the receipt that proved the wall |
 
-The floor is computed from the day's own subsidy too. `floor subtotal = (subsidy - $2.00) / 1.07, rounded UP to the cent` — the $18.00 floor is the $20.00 stipend less two dollars, so a day posting a different subsidy scales both ends rather than keeping $16.83.
+The floor is computed from the day's own subsidy too. `floor subtotal = (subsidy - \$2.00) / 1.07, rounded UP to the cent` — the \$18.00 floor is the \$20.00 stipend less two dollars, so a day posting a different subsidy scales both ends rather than keeping \$16.83.
 
 ### Verified constants
 
@@ -441,14 +441,14 @@ From receipts. Update when a new receipt contradicts one.
 | Constant | Value | Source |
 |---|---|---|
 | Meals tax | **7.00%** (example; the receipt's rate wins) | held across the sampled receipts |
-| Delivery fee | $0.00 | all 40 orders |
-| Max subsidy | **$20.00** | 2026-09-01: an $18.88 subtotal drew $20.00 and cost $0.20 |
+| Delivery fee | \$0.00 | all 40 orders |
+| Max subsidy | **\$20.00** | 2026-09-01: an \$18.88 subtotal drew \$20.00 and cost \$0.20 |
 
 Rules:
 
 - Spend what the build needs and nothing more.
 - The budget's job is to buy protein. Short of the protein floor with room under the ceiling, take the paid add-on — `stated` 2026-09-17.
-- **If a day's posted subsidy is not $20.00, recompute that day's ceiling from it.**
+- **If a day's posted subsidy is not \$20.00, recompute that day's ceiling from it.**
 - A delivery fee is pre-tax and comes off that day's max subtotal.
 - If a receipt shows a different tax rate, it wins. Update the constants table.
 - Trust the cart over the arithmetic in order-mode. See **The cart overrides the estimate**.
@@ -583,7 +583,7 @@ An ask for something the plate lacks beats an ask for more of what it has.
 
 Every ask must change what is on the plate. `stated` 2026-11-12, after a run sent *"Chicken fresh off the grill if you can, please. Thank you!"*: *"let's not add comments like this that are asking for more from the kitchen without any meaningful impact or customization to the dish, it's considered rude."* An ask about how the kitchen cooks, such as fresh off the grill, made to order or cooked with care, asks the line for more work and changes nothing on the plate. Never send one. Avoid held food by picking the kitchen and the format, not with a note. When no ask changes the dish, leave the box empty.
 
-Never ask for more meat, or more of anything the menu prices separately. `stated` 2026-09-16. Buy it in the modal: `Extra chicken +$3.80` is a real order, "heavy on the chicken please" is not. Garnish-tier asks — cheese, olives, pickles, herbs, sauce on the side — are fine.
+Never ask for more meat, or more of anything the menu prices separately. `stated` 2026-09-16. Buy it in the modal: `Extra chicken +\$3.80` is a real order, "heavy on the chicken please" is not. Garnish-tier asks — cheese, olives, pickles, herbs, sauce on the side — are fine.
 
 ### Required: validate the note against the order
 
@@ -632,16 +632,16 @@ A ranked slate is at most five stanzas; a receipt three; a skill-update report t
 The numbers stay exact. Prices, tax, total, protein, calories, format tags and mod text render verbatim. When voice and data collide, data wins.
 
 ```
-> 1. scali deli — chicken kebab plate — $18.20
+> 1. scali deli — chicken kebab plate — \$18.20
 > protein-plate | ~52g protons | ~640 cal
 > mod: no rice under it, extra hummus
 > mediterranean gains, zero lettuce tax
 ```
 
 ```
-> boonnoon — kao soi + beef + chili oil — $18.50
+> boonnoon — kao soi + beef + chili oil — \$18.50
 > soup-forward | ~52g protons | ~900 cal
-> tax $1.30 | subsidy -$19.80 | total $0.00
+> tax \$1.30 | subsidy -\$19.80 | total \$0.00
 > twenty cents left on the table
 ```
 
@@ -664,7 +664,7 @@ If the favourite clears every gate, there is nothing to ask — order it.
 | Bends | Never bends |
 |---|---|
 | a macro floor | **a hard limit.** An allergy is a wall |
-| a calorie, carb or sodium ceiling | the money rules. $0.00 out of pocket, the tax-derived ceiling |
+| a calorie, carb or sodium ceiling | the money rules. \$0.00 out of pocket, the tax-derived ceiling |
 | the format rotation for that one day | anything `stated` as absolute |
 
 1. Build the favourite as well as the menu allows, every paid protein add-on taken.
@@ -760,7 +760,7 @@ Navigating or fetching an `order_items/new` URL silently redirects back to the m
 The modal's submit button value is the live running price:
 
 ```js
-() => document.querySelector('input[name="commit"]').value   // "Add to cart - $18.50"
+() => document.querySelector('input[name="commit"]').value   // "Add to cart - \$18.50"
 ```
 
 To survey several items, click each link, scrape the largest `div[class*="odal"]`'s `innerText`, then click the `×`, with ~1.5-2s waits.
@@ -796,7 +796,7 @@ async () => {
   ta.dispatchEvent(new Event('input',  { bubbles: true }));
   ta.dispatchEvent(new Event('change', { bubbles: true }));
   return {
-    commit:  document.querySelector('input[name="commit"]').value,   // "Add to cart - $17.48"
+    commit:  document.querySelector('input[name="commit"]').value,   // "Add to cart - \$17.48"
     checked: [...document.querySelectorAll('input:checked')].map(i => i.value)
   };
 }
@@ -808,7 +808,7 @@ Confirm `checked` is exactly the choices you meant — an unset required group b
 
 ### The cart overrides the estimate
 
-The cart renders Subtotal, Delivery fee, Sales tax, Company subsidy, and Total before you commit. Build so the Total reads **$0.00 with the subsidy absorbing all of it**, landing between **$18.00 and $19.99** at a $20.00 stipend — never past $18.68 subtotal, and never below $16.83. An amount due or a card request means back the build down; a total under $18.00 means build it up with protein, never with padding.
+The cart renders Subtotal, Delivery fee, Sales tax, Company subsidy, and Total before you commit. Build so the Total reads **\$0.00 with the subsidy absorbing all of it**, landing between **\$18.00 and \$19.99** at a \$20.00 stipend — never past \$18.68 subtotal, and never below \$16.83. An amount due or a card request means back the build down; a total under \$18.00 means build it up with protein, never with padding.
 
 ### Placing it
 
@@ -817,11 +817,11 @@ Each day is a separate cart and a separate order. Once per open day, in date ord
 1. Fill the notes box with the mod.
 2. Validate the note — see **Required: validate the note against the order**.
 3. Re-estimate with the mod included — see **Required: re-verify after writing the mod**.
-4. Add to cart, then verify that day's cart Total is $0.00.
+4. Add to cart, then verify that day's cart Total is \$0.00.
 5. Continue to `/orders/<id>/review`.
 6. Confirm the utensils box is unchecked before placing, by reading its checked state rather than assuming the default. It has always defaulted to unchecked; if it is ever checked, uncheck it. They do not want utensils, even for soup. This is the only point it can be verified: a placed order's detail page does not show the setting at all, so a wrong box cannot be caught or fixed afterward.
 7. Run the final recalculation — see **Required: final recalculation before submitting**.
-8. Confirm the review page still shows Total $0.00 and no card request, then place the order.
+8. Confirm the review page still shows Total \$0.00 and no card request, then place the order.
 9. Check the confirmation against step 7.
 10. When every day is placed, run the lazy sync. The run is not finished until the site confirms every order.
 
